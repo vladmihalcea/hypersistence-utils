@@ -30,6 +30,7 @@ public class YearAndMonthTest extends AbstractMySQLIntegrationTest {
             Publisher publisher = new Publisher();
             publisher.setName("vladmihalcea.com");
             publisher.setEstYear(Year.of(2013));
+            publisher.setNativeEstYear(Year.of(2013));
             publisher.setSalesMonth(Month.NOVEMBER);
 
             entityManager.persist(publisher);
@@ -42,6 +43,7 @@ public class YearAndMonthTest extends AbstractMySQLIntegrationTest {
                 .load("vladmihalcea.com");
 
             assertEquals(Year.of(2013), publisher.getEstYear());
+            assertEquals(Year.of(2013), publisher.getNativeEstYear());
             assertEquals(Month.NOVEMBER, publisher.getSalesMonth());
         });
 
@@ -52,8 +54,10 @@ public class YearAndMonthTest extends AbstractMySQLIntegrationTest {
                         "from Publisher p " +
                         "where " +
                         "   p.estYear = :estYear and " +
+                        "   p.nativeEstYear = :nativeEstYear and " +
                         "   p.salesMonth = :salesMonth", Publisher.class)
                 .setParameter("estYear", Year.of(2013))
+                .setParameter("nativeEstYear", Year.of(2013))
                 .setParameter("salesMonth", Month.NOVEMBER)
                 .getSingleResult();
 
@@ -75,6 +79,9 @@ public class YearAndMonthTest extends AbstractMySQLIntegrationTest {
         @Type(YearType.class)
         @Column(name = "est_year", columnDefinition = "smallint")
         private Year estYear;
+
+        @Column(name = "native_est_year", columnDefinition = "smallint")
+        private Year nativeEstYear;
 
         @Column(name = "sales_month", columnDefinition = "smallint")
         @Enumerated
@@ -102,6 +109,14 @@ public class YearAndMonthTest extends AbstractMySQLIntegrationTest {
 
         public void setEstYear(Year estYear) {
             this.estYear = estYear;
+        }
+
+        public Year getNativeEstYear() {
+            return nativeEstYear;
+        }
+
+        public void setNativeEstYear(Year nativeEstYear) {
+            this.nativeEstYear = nativeEstYear;
         }
 
         public Month getSalesMonth() {

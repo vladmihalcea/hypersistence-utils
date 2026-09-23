@@ -10,7 +10,10 @@ import java.time.Year;
 import java.time.YearMonth;
 
 /**
- * Maps a Java {@link Year} object to an {@code INT} column type.
+ * Maps a Java {@link Year} object to a {@code SMALLINT} column type.
+ * <p>
+ * Hibernate's native {@link Year} mapping uses {@code INTEGER}, so, while it can read and write
+ * a {@code SMALLINT} column, the schema validation can reject it. This type avoids that problem.
  * <p>
  * For more details about how to use it, check out <a href="https://vladmihalcea.com/java-time-year-month-jpa-hibernate/">this article</a> on <a href="https://vladmihalcea.com/">vladmihalcea.com</a>.
  *
