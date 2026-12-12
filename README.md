@@ -20,11 +20,19 @@ That's it!
 
 The Hypersistence Utils project gives you general-purpose utilities for both Spring and Hibernate. 
 
-The main advantage of this project is that it supports a broad range of Hibernate versions, spanning from Hibernate ORM **7.4**, **7.3**, **7.2**, **7.1**, **7.0**, to **6.6**, **6.5**, **6.4**, **6.3**, **6.2**, **6.1**, **6.0**, **5.6**, **5.5**, **5.4**, **5.3**, **5.2**, **5.1**, and **5.0**.
+The main advantage of this project is that it supports a broad range of Hibernate versions, spanning from Hibernate ORM **8**, **7.4**, **7.3**, **7.2**, **7.1**, **7.0**, to **6.6**, **6.5**, **6.4**, **6.3**, **6.2**, **6.1**, **6.0**, **5.6**, **5.5**, **5.4**, **5.3**, **5.2**, **5.1**, and **5.0**.
 
 ### Installation Guide
 
 Depending on the Hibernate version you are using, you need to add the following dependency:
+
+#### Hibernate 8
+
+    <dependency>
+        <groupId>io.hypersistence</groupId>
+        <artifactId>hypersistence-utils-hibernate-80</artifactId>
+        <version>3.16.1</version>
+    </dependency>
 
 #### Hibernate 7.4 and 7.3
 
@@ -509,4 +517,3 @@ java -Djenesis.test.incremental -Djenesis.make.profiles=test build/jenesis/Make.
 The incremental selection can't see reflection, resources, or the classes an annotation names, like `@Type(JsonType.class)`, so it can skip a test that uses the changed Type. CI runs every test.
 
 Since Maven and Jenesis both write to `target/`, run the Maven build in a separate checkout (e.g., `git worktree add`) if you want to compare them.
-

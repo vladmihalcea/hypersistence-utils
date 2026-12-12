@@ -15,9 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       # One job per module: each module's tests start their own database
-      # containers, so running all three at once on one runner would triple them.
+      # containers, so running all four at once on one runner would quadruple them.
       matrix:
-        hibernate: [ '73', '71', '63' ]
+        hibernate: [ '80', '73', '71', '63' ]
     steps:
       - uses: actions/checkout@v5
 
