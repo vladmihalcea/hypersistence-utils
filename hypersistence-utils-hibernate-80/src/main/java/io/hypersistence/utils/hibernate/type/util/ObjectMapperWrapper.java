@@ -28,6 +28,14 @@ public class ObjectMapperWrapper implements Serializable {
 
     private static final ObjectMapper OBJECT_MAPPER = newObjectMapper();
 
+    static {
+        ObjectMapperCacheCleanupIntegrator.markObjectMapperInitialized();
+    }
+
+    static void clearDefaultCaches() {
+        OBJECT_MAPPER.clearCaches();
+    }
+
     private static ObjectMapper newObjectMapper() {
         if(ReflectionUtils.getClassOrNull("tools.jackson.module.kotlin.KotlinModule") != null) {
             return ReflectionUtils.invokeStaticMethod(

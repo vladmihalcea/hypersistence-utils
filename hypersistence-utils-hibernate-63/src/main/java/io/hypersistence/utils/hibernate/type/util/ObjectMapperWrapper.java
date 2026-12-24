@@ -28,6 +28,31 @@ public class ObjectMapperWrapper implements Serializable {
 
     private static final ObjectMapper OBJECT_MAPPER = newObjectMapper();
 
+    static {
+        ObjectMapperCacheCleanupIntegrator.markObjectMapperInitialized();
+    }
+
+    private static final java.lang.reflect.Method CLEAR_CACHES_METHOD = resolveClearCachesMethod();
+
+    private static java.lang.reflect.Method resolveClearCachesMethod() {
+        try {
+            return ObjectMapper.class.getMethod("clearCaches");
+        } catch (NoSuchMethodException | SecurityException e) {
+            // Jackson < 2.19 does not expose ObjectMapper#clearCaches().
+            return null;
+        }
+    }
+
+    static void clearDefaultCaches() {
+        if (CLEAR_CACHES_METHOD != null) {
+            try {
+                CLEAR_CACHES_METHOD.invoke(OBJECT_MAPPER);
+            } catch (ReflectiveOperationException ignored) {
+                // Best-effort cleanup on SessionFactory shutdown.
+            }
+        }
+    }
+
     private static ObjectMapper newObjectMapper() {
         ObjectMapper objectMapper = (ReflectionUtils.getClassOrNull("com.fasterxml.jackson.module.kotlin.KotlinModule") != null) ?
             ReflectionUtils.invokeStaticMethod(
