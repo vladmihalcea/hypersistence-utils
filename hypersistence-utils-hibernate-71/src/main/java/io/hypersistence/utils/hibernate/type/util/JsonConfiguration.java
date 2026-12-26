@@ -45,6 +45,10 @@ public class JsonConfiguration extends Configuration {
             objectMapperWrapper = new ObjectMapperWrapper();
         }
 
+        objectMapperWrapper.setIncludeValueInExceptionMessages(
+            Boolean.TRUE.equals(booleanProperty(PropertyKey.JSON_INCLUDE_VALUE_IN_EXCEPTION_MESSAGES))
+        );
+
         Object jsonSerializerPropertyInstance = instantiateClass(PropertyKey.JSON_SERIALIZER);
 
         if (jsonSerializerPropertyInstance != null) {
