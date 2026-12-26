@@ -1,5 +1,9 @@
-Unreleased
+Version 3.16.2 - December 26, 2026
 ================================================================================
+
+Deprecate classes in io.hypersistence.utils.hibernate.type.basic.* now included in Hibernate 6 #868
+
+Avoid flushing the JDBC batch when fetching sequence values- #875
 
 Omit JSON values from ObjectMapperWrapper exception messages by default and allow opting in for debugging #876
 
