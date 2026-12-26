@@ -1,3 +1,8 @@
+Unreleased
+================================================================================
+
+Omit JSON values from ObjectMapperWrapper exception messages by default and allow opting in for debugging #876
+
 Version 3.16.1 - December 14, 2026
 ================================================================================
 

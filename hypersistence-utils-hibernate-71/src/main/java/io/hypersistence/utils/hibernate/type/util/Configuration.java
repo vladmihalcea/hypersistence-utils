@@ -45,6 +45,10 @@ public class Configuration implements Serializable {
             "hypersistence.utils.json.serializer",
             "hibernate.types.json.serializer"
         ),
+        JSON_INCLUDE_VALUE_IN_EXCEPTION_MESSAGES(
+            "hypersistence.utils.json.include.value.in.exception.messages",
+            null
+        ),
         PRINT_BANNER(
             "hypersistence.utils.print.banner",
             "hibernate.types.print.banner"
@@ -61,7 +65,7 @@ public class Configuration implements Serializable {
 
         public String resolve(Properties properties) {
             String value = properties.getProperty(key);
-            if(value == null) {
+            if(value == null && deprecatedKey != null) {
                 value = properties.getProperty(deprecatedKey);
                 if(value != null) {
                     LOGGER.warn(
@@ -222,12 +226,12 @@ public class Configuration implements Serializable {
      * @return Boolean property value
      */
     public Boolean booleanProperty(PropertyKey propertyKey) {
-        Boolean value = null;
-        String property = propertyKey.resolve(properties);
-        if (property != null) {
-            value = Boolean.valueOf(property);
+        Object value = properties.get(propertyKey.key);
+        if (value instanceof Boolean) {
+            return (Boolean) value;
         }
-        return value;
+        String property = propertyKey.resolve(properties);
+        return property == null ? null : Boolean.valueOf(property);
     }
 
     /**
