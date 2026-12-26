@@ -3,9 +3,9 @@ package io.hypersistence.utils.spring.repo.projection;
 import io.hypersistence.utils.spring.domain.Post;
 import io.hypersistence.utils.spring.repository.BaseJpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.Nullable;
 import java.util.List;
 
 /**
