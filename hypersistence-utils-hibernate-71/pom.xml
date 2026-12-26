@@ -245,7 +245,7 @@
 
         <hikari.version>5.0.1</hikari.version>
         <aspectj.version>1.9.20.1</aspectj.version>
-        <spring.version>7.0.2</spring.version>
+        <spring.version>7.0.9</spring.version>
         <spring-data.version>4.0.0</spring-data.version>
         <jspecify.version>1.0.0</jspecify.version>
 
