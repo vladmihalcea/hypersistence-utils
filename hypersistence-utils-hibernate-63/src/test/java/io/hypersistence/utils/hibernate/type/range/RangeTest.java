@@ -63,6 +63,43 @@ public class RangeTest {
     }
 
     @Test
+    public void containsRangeWithSameBounds() {
+        assertThat(integerRange("[1,5)").contains(integerRange("[1,5)")), is(true));
+        assertThat(integerRange("(1,5]").contains(integerRange("(1,5]")), is(true));
+        assertThat(integerRange("(1,5)").contains(integerRange("(1,5)")), is(true));
+        assertThat(integerRange("[1,5]").contains(integerRange("(1,5)")), is(true));
+
+        assertThat(integerRange("[1,5)").contains(integerRange("[1,5]")), is(false));
+        assertThat(integerRange("(1,5]").contains(integerRange("[1,5]")), is(false));
+        assertThat(integerRange("(1,5)").contains(integerRange("[1,5]")), is(false));
+    }
+
+    @Test
+    public void containsRangeWithInfiniteBounds() {
+        assertThat(integerRange("[1,)").contains(integerRange("[1,)")), is(true));
+        assertThat(integerRange("(,5]").contains(integerRange("(,5]")), is(true));
+        assertThat(integerRange("[1,)").contains(integerRange("[2,5]")), is(true));
+        assertThat(integerRange("(,5]").contains(integerRange("[2,5]")), is(true));
+
+        assertThat(integerRange("[1,5]").contains(integerRange("(,3]")), is(false));
+        assertThat(integerRange("[1,5]").contains(integerRange("[3,)")), is(false));
+        assertThat(integerRange("[1,5]").contains(integerRange("(,)")), is(false));
+        assertThat(integerRange("[1,)").contains(integerRange("(,3]")), is(false));
+        assertThat(integerRange("(,5]").contains(integerRange("[3,)")), is(false));
+    }
+
+    @Test
+    public void containsEmptyRange() {
+        assertThat(integerRange("[1,5]").contains(integerRange("empty")), is(true));
+        assertThat(integerRange("[1,5]").contains(integerRange("(7,7)")), is(true));
+        assertThat(integerRange("[1,)").contains(integerRange("empty")), is(true));
+        assertThat(integerRange("empty").contains(integerRange("empty")), is(true));
+
+        assertThat(integerRange("empty").contains(integerRange("[1,5]")), is(false));
+        assertThat(integerRange("(7,7)").contains(integerRange("[1,5]")), is(false));
+    }
+
+    @Test
     public void localDateTimeTest() {
         assertNotNull(Range.localDateTimeRange("[2019-03-27 16:33:10.1,)"));
         assertNotNull(Range.localDateTimeRange("[2019-03-27 16:33:10.12,)"));
