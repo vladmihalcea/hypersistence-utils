@@ -93,6 +93,14 @@ public class ListArrayTypeDescriptor extends AbstractArrayTypeDescriptor<Collect
     }
 
     @Override
+    public int extractHashCode(Collection value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value to extract hashCode from cannot be null");
+        }
+        return ArrayUtil.hashCode(value.toArray());
+    }
+
+    @Override
     public void setParameterValues(Properties parameters) {
         this.entityClass = ReflectionUtils.getClass(parameters.getProperty(DynamicParameterizedType.ENTITY));
         this.propertyName = parameters.getProperty(DynamicParameterizedType.PROPERTY);
