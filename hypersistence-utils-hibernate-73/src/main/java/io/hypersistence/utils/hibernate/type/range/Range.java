@@ -612,8 +612,11 @@ public final class Range<T extends Comparable<? super T>> implements Serializabl
      * <pre>{@code
      *     assertTrue(integerRange("[-2,2]").contains(integerRange("[-1,1]")))
      *     assertTrue(integerRange("(,)").contains(integerRange("(,)"))
+     *     assertTrue(integerRange("[-2,2)").contains(integerRange("[-2,2)")))
+     *     assertTrue(integerRange("[-2,2]").contains(integerRange("empty")))
      *
      *     assertFalse(integerRange("[-2,2)").contains(integerRange("[-1,2]")))
+     *     assertFalse(integerRange("[-2,2]").contains(integerRange("(,1]")))
      *     assertFalse(integerRange("(-2,2]").contains(1))
      * }</pre>
      *
@@ -622,7 +625,43 @@ public final class Range<T extends Comparable<? super T>> implements Serializabl
      * @return Whether {@code range} in this range or not.
      */
     public boolean contains(Range<T> range) {
-        return !isEmpty() && (!range.hasLowerBound() || contains(range.lower)) && (!range.hasUpperBound() || contains(range.upper));
+        if (range.isEmpty()) {
+            return true;
+        }
+
+        if (isEmpty()) {
+            return false;
+        }
+
+        return containsLowerBoundOf(range) && containsUpperBoundOf(range);
+    }
+
+    private boolean containsLowerBoundOf(Range<T> range) {
+        if (!hasLowerBound()) {
+            return true;
+        }
+
+        if (!range.hasLowerBound()) {
+            return false;
+        }
+
+        int result = lower.compareTo(range.lower);
+
+        return result < 0 || result == 0 && (hasMask(LOWER_INCLUSIVE) || !range.hasMask(LOWER_INCLUSIVE));
+    }
+
+    private boolean containsUpperBoundOf(Range<T> range) {
+        if (!hasUpperBound()) {
+            return true;
+        }
+
+        if (!range.hasUpperBound()) {
+            return false;
+        }
+
+        int result = upper.compareTo(range.upper);
+
+        return result > 0 || result == 0 && (hasMask(UPPER_INCLUSIVE) || !range.hasMask(UPPER_INCLUSIVE));
     }
 
     /**
