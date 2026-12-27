@@ -320,7 +320,42 @@ public class ArrayUtil {
         } else if (char[].class.equals(arrayClass)) {
             return Arrays.equals((char[]) firstArray, (char[]) secondArray);
         } else {
-            return Arrays.equals((Object[]) firstArray, (Object[]) secondArray);
+            return Arrays.deepEquals((Object[]) firstArray, (Object[]) secondArray);
+        }
+    }
+
+    /**
+     * Compute a content-based hash code for an array (including primitive and
+     * multi-dimensional arrays), matching {@link #isEquals(Object, Object)}.
+     *
+     * @param array array value (or non-array fallback)
+     * @return content-based hash code, or {@code 0} if {@code null}
+     */
+    public static int hashCode(Object array) {
+        if (array == null) {
+            return 0;
+        }
+        Class arrayClass = array.getClass();
+        if (boolean[].class.equals(arrayClass)) {
+            return Arrays.hashCode((boolean[]) array);
+        } else if (byte[].class.equals(arrayClass)) {
+            return Arrays.hashCode((byte[]) array);
+        } else if (short[].class.equals(arrayClass)) {
+            return Arrays.hashCode((short[]) array);
+        } else if (int[].class.equals(arrayClass)) {
+            return Arrays.hashCode((int[]) array);
+        } else if (long[].class.equals(arrayClass)) {
+            return Arrays.hashCode((long[]) array);
+        } else if (float[].class.equals(arrayClass)) {
+            return Arrays.hashCode((float[]) array);
+        } else if (double[].class.equals(arrayClass)) {
+            return Arrays.hashCode((double[]) array);
+        } else if (char[].class.equals(arrayClass)) {
+            return Arrays.hashCode((char[]) array);
+        } else if (arrayClass.isArray()) {
+            return Arrays.deepHashCode((Object[]) array);
+        } else {
+            return array.hashCode();
         }
     }
 

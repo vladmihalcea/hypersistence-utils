@@ -74,6 +74,14 @@ public abstract class AbstractArrayTypeDescriptor<T>
     }
 
     @Override
+    public int extractHashCode(T value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value to extract hashCode from cannot be null");
+        }
+        return ArrayUtil.hashCode(value);
+    }
+
+    @Override
     public String toString(T value) {
         return Arrays.deepToString(ArrayUtil.wrapArray(value));
     }
